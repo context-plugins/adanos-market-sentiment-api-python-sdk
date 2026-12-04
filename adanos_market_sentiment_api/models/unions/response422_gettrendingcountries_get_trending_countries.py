@@ -1,0 +1,15 @@
+from __future__ import annotations
+
+from typing import Annotated, TypeAlias
+
+from pydantic import Field
+
+from ...core import Unknown
+from ..http_validation_error import HttpValidationError, HttpValidationErrorDict
+from ..invalid_period_error import InvalidPeriodError, InvalidPeriodErrorDict
+
+Response422GettrendingcountriesGetTrendingCountries: TypeAlias = Annotated[
+    InvalidPeriodError | HttpValidationError | Unknown, Field(union_mode="left_to_right")
+]
+
+Response422GettrendingcountriesGetTrendingCountriesDict: TypeAlias = InvalidPeriodErrorDict | HttpValidationErrorDict
